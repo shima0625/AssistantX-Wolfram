@@ -5,22 +5,23 @@
 > [!CAUTION]
 > **このTweakは、生成AIとの対話によるバイブコーディングで開発しています。コードと文書にAI生成部分があります。**
 
-iOS 6のSiriに、WolframAlphaの回答を戻すTweakです。iOSに残っているWolframAlpha専用のカードに、今のWolframAlphaから取得した答えを表示します。英語と日本語に対応し、中継サーバーは使いません。
+iOS 5〜7のSiriに、WolframAlphaの回答を戻すTweakです。iOSに残っているWolframAlpha専用のカードに、今のWolframAlphaから取得した答えを表示します。英語と日本語に対応し、中継サーバーは使いません。
 
 非公式のTweakです。Wolfram、Apple、AssistantXの作者とは関係ありません。
 
 ## 動作環境
 
-- 脱獄済みiOS 6
+- 脱獄済みiOS 5〜7（32bit・64bit）
 - [AssistantX](https://github.com/ObscureMosquito/AssistantX) 1.3.2以降
-- `libssl1.1.1`と`ca-certificates`（`https://apt.bingner.com/`で配布されています）
 - 自分で取得したWolframAlphaのAppID（無料）
 
-iPhone 5（iOS 6.1.4）とAssistantX 1.3.2で確認しています。日本語はSiriから使えることを確認しました。英語は同じ端末でプラグインを直接動かして確認しており、英語のSiriに話しかける確認はまだです。[AssistantX Japanese](https://github.com/shima0625/AssistantX-Japanese)は不要ですが、一緒に使えます。
+iPhone 5（iOS 6.1.4）とAssistantX 1.3.2で、英語と日本語のSiriから動作を確認しました。**iOS 5とiOS 7（32bit・64bit端末とも）は実機で確認していません。** カードを作れない場合は、答えを文字で表示します。
+
+[AssistantX Japanese](https://github.com/shima0625/AssistantX-Japanese)は不要ですが、一緒に使えます。
 
 ## AppIDの取得
 
-WolframAlphaに質問を送るための、無料の利用キーです。iOS 6のSafariではサイトを開けないため、パソコンか新しいスマートフォンで操作します。
+WolframAlphaに質問を送るための、無料の利用キーです。これらのiOSのSafariではサイトを開けないことがあるため、パソコンか新しいスマートフォンで操作します。
 
 1. [developer.wolframalpha.com](https://developer.wolframalpha.com/)を開き、Wolfram IDでサインインします。持っていなければ作成します。
 2. 「Get an AppID」を押します。
@@ -46,7 +47,7 @@ WolframAlphaに質問を送るための、無料の利用キーです。iOS 6の
 - 「144の平方根は」
 - 「ウルフラムで〇〇」
 
-天気はAssistantXのWeatherプラグインが先に答え、受け付けなかった質問だけをWolframAlphaに送ります。場所を言わないときは、WolframAlphaがネット回線（IPアドレス）から推定した場所の天気になります。iPhoneの現在地は送りません。株価、予定、電話などの質問は送りません。答えが見つからないときや時間切れのときは、通常のSiriに戻ります。カード下部のWolframAlphaのロゴから、その答えの結果ページを開きます（iOS 6のSafariでは表示できないことがあります）。
+天気はAssistantXのWeatherプラグインが先に答え、受け付けなかった質問だけをWolframAlphaに送ります。場所を言わないときは、WolframAlphaがネット回線（IPアドレス）から推定した場所の天気になります。iPhoneの現在地は送りません。株価、予定、電話などの質問は送りません。答えが見つからないときや時間切れのときは、通常のSiriに戻ります。カード下部のWolframAlphaのロゴから、その答えの結果ページを開きます（iOS付属のSafariでは表示できないことがあります）。
 
 簡単な計算は端末内で行い、同じカードに表示します。この答えはWolframAlphaのものではなく、AppIDも通信も不要です。
 
@@ -70,7 +71,7 @@ WolframAlphaに質問を送るための、無料の利用キーです。iOS 6の
 
 ## ビルド
 
-TheosのLinux用iPhoneツールチェーン、iPhoneOS 5.1 SDK、`curl`、`dpkg-deb`を使用します。`bash build.sh`を実行すると、`build/`にdebが生成されます。AssistantXのプラグインSDKは、このとき[元のリポジトリ](https://github.com/ObscureMosquito/AssistantX)から取得します。
+TheosのLinux用iPhoneツールチェーン、iPhoneOS 5.1 SDK（armv7）とiPhoneOS 7.0 SDK（arm64。Xcode 5.0.2に同梱）、`curl`、`dpkg-deb`を使用します。`bash build.sh`を実行すると、`build/`にdebが生成されます。AssistantXのプラグインSDK、Mbed TLS、ルート証明書は、このとき配布元から取得します。
 
 ## ライセンス
 

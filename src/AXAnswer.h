@@ -41,12 +41,14 @@ static NSURL *axPaperImage(NSData *data, NSUInteger index) {
     if (w && h && w <= 2048 && h <= 4096) {
         NSMutableData *pixels = [NSMutableData dataWithLength:w * h * 4];
         CGColorSpaceRef rgb = CGColorSpaceCreateDeviceRGB();
-        CGContextRef c = CGBitmapContextCreate(pixels.mutableBytes, w, h, 8, w * 4, rgb, kCGImageAlphaPremultipliedLast);
+        CGContextRef c = CGBitmapContextCreate(pixels.mutableBytes, w, h, 8, w * 4, rgb, (CGBitmapInfo)kCGImageAlphaPremultipliedLast);
         CGContextSetInterpolationQuality(c, kCGInterpolationHigh);
         CGContextSetRGBFillColor(c, 1, 1, 1, 1); CGContextFillRect(c, CGRectMake(0, 0, w, h));
         CGContextDrawImage(c, CGRectMake(0, 0, w, h), image);
         unsigned char *p = pixels.mutableBytes;
-        for (size_t i = 0; i < w * h; ++i, p += 4) {
+        // iOS 7 may put the card on a dark background, where black writing needs its white paper.
+        BOOL opaque = [NSClassFromString(@"SAAnswerObjectLine") instancesRespondToSelector:NSSelectorFromString(@"setImageInverted:")];
+        for (size_t i = 0; !opaque && i < w * h; ++i, p += 4) {
             unsigned char white = MIN(p[0], MIN(p[1], p[2]));
             p[0] -= white; p[1] -= white; p[2] -= white; p[3] = 255 - white;
         }
@@ -93,8 +95,18 @@ static NSArray *axPodCard(NSArray *pods, BOOL japanese, NSString **spoken, NSDat
     }
     return card.count ? card : nil;
 }
+// The answer as text, for an iOS whose card cannot be made.
+static NSString *axPlain(NSArray *card, NSArray *pods) {
+    NSMutableArray *lines = [NSMutableArray array];
+    for (NSDictionary *pod in pods) {
+        NSString *title = [pod objectForKey:@"title"], *text = [pod objectForKey:@"text"];
+        if (text.length && ![title hasPrefix:@"Input"] && ![title hasPrefix:@"質問"] && lines.count < 3) [lines addObject:[NSString stringWithFormat:@"%@: %@", title, text]];
+    }
+    for (NSUInteger i = 2; !pods && i + 1 < card.count; i += 2) [lines addObject:[NSString stringWithFormat:@"%@: %@", [card objectAtIndex:i], [card objectAtIndex:i + 1]]];
+    return lines.count ? [lines componentsJoinedByString:@"\n"] : nil;
+}
 static NSString *axPage(NSString *question) { return [@"https://www.wolframalpha.com/input?i=" stringByAppendingString:axEscape(question)]; }
-static NSArray *axAsk(NSString *question, NSString *shown, NSString *appID, BOOL japanese, BOOL translate, NSDate *deadline, NSString **spoken, int *status) {
+static NSArray *axAsk(NSString *question, NSString *shown, NSString *appID, BOOL japanese, BOOL translate, NSDate *deadline, NSString **spoken, NSString **plain, int *status) {
     if (!question.length || !appID.length) return nil;
     // The service stops early enough to leave time for the images. Unit conversions need a longer scan.
     double limit = MAX(3, [deadline timeIntervalSinceNow]), share = limit / 4, scan = [question hasPrefix:@"convert"] ? limit / 2 : share;
@@ -113,5 +125,6 @@ static NSArray *axAsk(NSString *question, NSString *shown, NSString *appID, BOOL
     }
     if (pods && japanese && translate) pods = axJapanesePods(pods, shown, deadline);
     if (!pods) return nil;
+    if (plain) *plain = axPlain(nil, pods);
     return axPodCard(pods, japanese, spoken, ^NSData *(NSString *source) { return axGet([NSURL URLWithString:source], deadline, NULL); });
 }

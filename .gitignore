@@ -2,4 +2,4 @@ build/
 sdk/
 # Local helpers that need the developer's own device
 tools/*
-!tools/get-sdk.sh
+!tools/get-dependencies.sh

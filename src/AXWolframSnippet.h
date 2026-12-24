@@ -1,5 +1,6 @@
 #import "AXWolframCard.h"
 #import <objc/runtime.h>
+@interface NSObject (AXAnswerLine) - (void)setImageInverted:(NSURL *)url; @end
 typedef id (*AXMaker)(NSString *className);
 static id axNewObject(NSString *name) __attribute__((unused));
 static id axNewObject(NSString *name) { return [[[NSClassFromString(name) alloc] init] autorelease]; }
@@ -14,7 +15,9 @@ static id axSnippet(NSArray *card, AXMaker make) {
         if (!picture) [line setValue:value forKey:@"text"];
         // WASnippetController adds every line's image to a set without a nil check,
         // so a line without one would crash SpringBoard. An empty file leaves the text.
-        [line setValue:picture ? value : [NSURL URLWithString:@"file:///dev/null"] forKey:@"image"];
+        NSURL *image = picture ? value : [NSURL URLWithString:@"file:///dev/null"];
+        [line setValue:image forKey:@"image"];
+        if ([line respondsToSelector:@selector(setImageInverted:)]) [line setValue:image forKey:@"imageInverted"]; // iOS 7
         [answer setValue:[card objectAtIndex:i] forKey:@"title"];
         [answer setValue:[NSArray arrayWithObject:line] forKey:@"lines"];
         [answers addObject:answer];
