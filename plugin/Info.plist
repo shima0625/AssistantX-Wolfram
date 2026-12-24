@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>AXABIVersion</key><integer>65536</integer>
+<key>AXBundleIdentifier</key><string>com.shima.assistantx.plugin.wolfram</string>
+<key>AXDisplayName</key><string>WolframAlpha Card</string>
+<key>AXExecutable</key><string>Wolfram.dylib</string>
+<key>AXPluginVersion</key><string>0.5.0</string>
+<key>AXMinimumOSVersion</key><string>6.0</string>
+<key>AXAnswerLocallyByDefault</key><true/>
+</dict></plist>

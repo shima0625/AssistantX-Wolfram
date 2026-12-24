@@ -1,0 +1,6 @@
+"APPID_NOTE" = "パソコンや新しいスマートフォンでdeveloper.wolframalpha.comを開き、無料のAppID（Full Results API）を取得してください。ここに入力したら改行キーを押します。他人と共有しないでください。";
+"TRANSLATE" = "答えを日本語にする";
+"TRANSLATE_NOTE" = "日本語のSiriで使う設定です。オフにすると、元の英語画像のまま表示します。";
+"WAIT" = "待ち時間（秒）";
+"WAIT_NOTE" = "この秒数までに答えが届かなければ、通常のSiriに戻ります。";
+"PRIVACY_NOTE" = "質問文はWolframAlphaへ送られます。日本語では、名前をWikipediaでも検索します。利用規約：www.wolframalpha.com/termsofuse\n\nResults and information from this site are not a certified or definitive source of information that can be relied on for legal, financial, medical, life-safety or any other critical purposes.\n\n非公式です。Wolfram、Apple、Requisとは関係ありません。";
